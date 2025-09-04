@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "163732447526",
+    "firebase_url": "https://gunluk-isler-app-default-rtdb.firebaseio.com",
+    "project_id": "gunluk-isler-app",
+    "storage_bucket": "gunluk-isler-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:163732447526:android:a43f317d6166aba1f4e1e7",
+        "android_client_info": {
+          "package_name": "com.gunlukislerapp.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "163732447526-mi2c47537uo87dv4k0haj6j7vl26a13a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWwcz0AtgORqqhXXG034yrO4rCep1K3DQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "163732447526-mi2c47537uo87dv4k0haj6j7vl26a13a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

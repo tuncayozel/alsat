@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection - kullanıcılar sadece kendi verilerini okuyabilir/yazabilir
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Services collection - herkese okuma, sadece admin'e yazma
+    match /services/{serviceId} {
+      allow read: if true; // Herkes hizmetleri görüntüleyebilir
+      allow write: if request.auth != null && 
+                      request.auth.token.email in [
+                        'admin@gunlukisler.com',
+                        'moderator@gunlukisler.com'
+                      ];
+    }
+    
+    // Categories collection - herkese okuma, sadece admin'e yazma
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+                      request.auth.token.email in [
+                        'admin@gunlukisler.com',
+                        'moderator@gunlukisler.com'
+                      ];
+    }
+    
+    // Bookings collection - kullanıcılar sadece kendi rezervasyonlarını görebilir
+    match /bookings/{bookingId} {
+      allow read, write: if request.auth != null && 
+                           (request.auth.uid == resource.data.userId || 
+                            request.auth.uid == resource.data.providerId);
+      allow create: if request.auth != null && 
+                      request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Messages collection - sadece ilgili kullanıcılar mesajları görebilir
+    match /messages/{messageId} {
+      allow read, write: if request.auth != null && 
+                           (request.auth.uid == resource.data.senderId || 
+                            request.auth.uid == resource.data.receiverId);
+      allow create: if request.auth != null && 
+                      request.auth.uid == request.resource.data.senderId;
+    }
+    
+    // Reviews collection - herkes okuyabilir, sadece kimlik doğrulamalı kullanıcılar yazabilir
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+                     request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null && 
+                      request.auth.uid == request.resource.data.userId;
+    }
+    
+    // Providers collection - herkese okuma, sadece kendi bilgilerini düzenleme
+    match /providers/{providerId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+                     request.auth.uid == providerId;
+    }
+    
+    // Notifications collection - sadece kendi bildirimlerini okuma
+    match /notifications/{notificationId} {
+      allow read, write: if request.auth != null && 
+                           request.auth.uid == resource.data.userId;
+      allow create: if request.auth != null;
+    }
+    
+    // Admin collection - sadece admin erişimi
+    match /admin/{document=**} {
+      allow read, write: if request.auth != null && 
+                           request.auth.token.email in [
+                             'admin@gunlukisler.com'
+                           ];
+    }
+  }
+}

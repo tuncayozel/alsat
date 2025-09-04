@@ -1,29 +1,105 @@
 {
   "expo": {
-    "name": "GunlukIslerApp",
-    "slug": "GunlukIslerApp",
+    "name": "Günlük İşler",
+    "slug": "gunluk-isler",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "description": "Günlük işlerinizi kolaylaştıran platform. Boya, nakliye, tamir ve daha fazlası için güvenilir hizmet sağlayıcıları bulun.",
+    "keywords": ["günlük işler", "hizmet", "boya", "nakliye", "tamir", "temizlik"],
+    "privacy": "public",
+    "platforms": ["ios", "android", "web"],
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#007AFF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 30000
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gunlukisler.app",
+      "buildNumber": "1",
+      "config": {
+        "googleServicesFile": "./GoogleService-Info.plist"
+      },
+      "infoPlist": {
+        "UIBackgroundModes": ["background-fetch", "remote-notification"],
+        "NSCameraUsageDescription": "Profil fotoğrafı ve hizmet fotoğrafları için kamera kullanımı gerekli.",
+        "NSPhotoLibraryUsageDescription": "Profil fotoğrafı ve hizmet fotoğrafları seçmek için fotoğraf kütüphanesine erişim gerekli.",
+        "NSLocationWhenInUseUsageDescription": "Size yakın hizmetleri göstermek için konum bilginiz gerekli."
+      }
     },
     "android": {
+      "package": "com.gunlukisler.app",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#007AFF"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "NOTIFICATIONS",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "ACCESS_NETWORK_STATE",
+        "INTERNET",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
+      "edgeToEdgeEnabled": true,
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "config": {
+        "firebase": {
+          "apiKey": "AIzaSyB7L3A24QRf19Q6RJyE6Vcr_YSr6ksMXw8",
+          "authDomain": "gunluk-isler-app.firebaseapp.com",
+          "projectId": "gunluk-isler-app",
+          "storageBucket": "gunluk-isler-app.firebasestorage.app",
+          "messagingSenderId": "163732447526",
+          "appId": "1:163732447526:web:5c9d3c30cfad0127f4e1e7",
+          "measurementId": "G-1C1W30MP6T"
+        }
+      }
+    },
+    "plugins": [
+      "expo-notifications",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
+            "buildToolsVersion": "34.0.0"
+          },
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2a8e8f5b-6c4e-4d7f-8a9b-1c2d3e4f5g6h"
+      }
+    },
+    "owner": "gunluk-isler"
   }
 }

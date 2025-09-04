@@ -1,0 +1,61 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // User profile images - sadece kendi profil fotoğrafını yükleyebilir
+    match /users/{userId}/profile/{fileName} {
+      allow read: if true; // Profil fotoğrafları herkese açık
+      allow write: if request.auth != null && 
+                     request.auth.uid == userId &&
+                     resource.size < 5 * 1024 * 1024 && // 5MB limit
+                     resource.contentType.matches('image/.*');
+    }
+    
+    // Service images - sadece hizmet sahibi yükleyebilir
+    match /services/{serviceId}/images/{fileName} {
+      allow read: if true; // Hizmet fotoğrafları herkese açık
+      allow write: if request.auth != null &&
+                     resource.size < 10 * 1024 * 1024 && // 10MB limit
+                     resource.contentType.matches('image/.*');
+    }
+    
+    // Provider documents - sadece sağlayıcı kendi belgelerini yükleyebilir
+    match /providers/{providerId}/documents/{fileName} {
+      allow read: if request.auth != null && 
+                    (request.auth.uid == providerId ||
+                     request.auth.token.email in ['admin@gunlukisler.com']);
+      allow write: if request.auth != null && 
+                     request.auth.uid == providerId &&
+                     resource.size < 10 * 1024 * 1024; // 10MB limit
+    }
+    
+    // Chat attachments - sadece sohbet katılımcıları
+    match /chats/{bookingId}/attachments/{fileName} {
+      allow read, write: if request.auth != null &&
+                           resource.size < 20 * 1024 * 1024; // 20MB limit
+    }
+    
+    // Review images - sadece yorum yazarı
+    match /reviews/{reviewId}/images/{fileName} {
+      allow read: if true; // Yorum fotoğrafları herkese açık
+      allow write: if request.auth != null &&
+                     resource.size < 5 * 1024 * 1024 && // 5MB limit
+                     resource.contentType.matches('image/.*');
+    }
+    
+    // General uploads - authenticated users only
+    match /uploads/{userId}/{fileName} {
+      allow read, write: if request.auth != null && 
+                           request.auth.uid == userId &&
+                           resource.size < 25 * 1024 * 1024; // 25MB limit
+    }
+    
+    // Admin uploads
+    match /admin/{path=**} {
+      allow read, write: if request.auth != null && 
+                           request.auth.token.email in [
+                             'admin@gunlukisler.com'
+                           ];
+    }
+  }
+}
